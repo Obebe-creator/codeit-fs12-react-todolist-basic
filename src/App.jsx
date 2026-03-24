@@ -1,5 +1,6 @@
 import "./App.css";
 import { useState } from "react";
+import TodoForm from "./components/TodoForm";
 
 function App() {
   const [title, setTitle] = useState("");
@@ -52,13 +53,7 @@ function App() {
   return (
     <>
       <h1>Todo List</h1>
-      <input
-        value={title}
-        onChange={(e) => {
-          setTitle(e.target.value);
-        }}
-      />
-      <button onClick={handleAddTodo}>추가</button>
+      <TodoForm title={title} setTitle={setTitle} onAdd={handleAddTodo} />
       <h2> --- 할 일 목록 --- </h2>
       <ul>
         {notCompletedTodos.map((t) => {
